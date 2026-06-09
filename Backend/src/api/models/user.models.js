@@ -6,6 +6,12 @@ const getUserByUsernameOrEmail = async (username, email) => {
     return await connection.query(sql, [username, email]);
 }
 
+// Buscar un usuario por su email (para el login)
+const getUserByEmail = async (email) => {
+    let sql = `SELECT * FROM usuarios WHERE email = ?`;
+    return await connection.query(sql, [email]);
+}
+
 // Insertar un nuevo usuario en la base de datos
 const insertNewUser = async (userData) => {
     let { username, email, password } = userData;
@@ -19,5 +25,6 @@ const insertNewUser = async (userData) => {
 // Exportamos las funciones para que puedan ser usadas en los controladores
 export default {
     getUserByUsernameOrEmail,
+    getUserByEmail,
     insertNewUser
 }

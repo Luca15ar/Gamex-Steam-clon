@@ -1,3 +1,4 @@
+import styles from '../styles/Catalogo.module.css';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext.jsx';
 
@@ -9,7 +10,7 @@ export default function Catalog() {
       <nav style={{ display: 'flex', justifyContent: 'space-between' }}>
         <h2>Catálogo de Juegos</h2>
         <div>
-          <span>Hola, {user.name} | </span>
+          <span>{user?.username} | </span>
           <Link to="/carrito">Ir al Carrito 🛒</Link>
           <button onClick={logout} style={{ marginLeft: '1rem' }}>Salir</button>
         </div>

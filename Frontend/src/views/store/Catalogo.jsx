@@ -1,6 +1,6 @@
-import styles from '../styles/Catalogo.module.css';
+import styles from '../../modules/store/Catalogo.module.css';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../AuthContext.jsx';
+import { useAuth } from '../../AuthContext.jsx';
 
 export default function Catalog() {
   const { user, logout } = useAuth();

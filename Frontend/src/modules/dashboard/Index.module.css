@@ -1,0 +1,69 @@
+h5
+{
+    margin: 0;
+}
+
+aside
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 15%;
+    background-color: #1e1e1e;
+    color: white;
+    padding: 20px 0;
+}
+
+main
+{
+    flex: 1;
+    padding: 30px;
+    background-color: #1b2838;
+    color: white;
+}
+
+a, a:visited
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: inherit;
+}
+
+.dashboardLayout
+{
+    display: flex;
+    min-height: 100vh;
+}
+
+.logo
+{
+    width: 45%;
+    height: auto;
+}
+
+.icon
+{
+    width: 25%;
+    height: auto;
+    color: orange;
+}
+
+.menu
+{
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding-left: 25px;
+    padding-right: 25px;
+    gap: 25px;
+}
+
+.contenidoPagina
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

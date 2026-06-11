@@ -1,4 +1,4 @@
-import styles from '../styles/Registro.module.css';
+import styles from '../modules/Registro.module.css';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Login from '../views/Login.jsx';

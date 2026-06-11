@@ -1,10 +1,11 @@
-import styles from '../styles/Login.module.css';
+import styles from '../modules/Login.module.css';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext.jsx';
-import Register from '../views/Registro.jsx';
+// import Register from '../views/Registro.jsx';
 
-export default function Login() {
+export default function Login() 
+{
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -54,8 +55,16 @@ export default function Login() {
       if (response.ok) 
       {
         // Si el backend dice que todo está bien, guardamos los datos reales del usuario
-        login(data.user); 
-        navigate('/'); // Redirige al catálogo
+        login(data.user);
+
+        if(data.user.rol === 'admin')
+        {
+          navigate('/dashboard'); // Redirige al dashboard de admin
+        }
+        else
+        {
+          navigate('/'); // Redirige al catálogo
+        }
       } 
       else 
       {
@@ -88,11 +97,7 @@ export default function Login() {
             value={formData.email}
             onChange={handleChange}
             required
-            style={{ 
-              borderColor: errorCredenciales ? '#ff4d4f' : undefined,
-              outlineColor: errorCredenciales ? '#ff4d4f' : undefined,
-              borderRadius: errorCredenciales ? '4px' : undefined
-            }}
+            className={errorCredenciales ? styles.errorInput : ''}
           />
         </div>
         <div className={styles.inputGrupo}>
@@ -103,11 +108,7 @@ export default function Login() {
             value={formData.password}
             onChange={handleChange}
             required
-            style={{ 
-              borderColor: errorCredenciales ? '#ff4d4f' : undefined,
-              outlineColor: errorCredenciales ? '#ff4d4f' : undefined,
-              borderRadius: errorCredenciales ? '4px' : undefined
-            }}
+            className={errorCredenciales ? styles.errorInput : ''}
           />
         </div>
         
@@ -116,11 +117,11 @@ export default function Login() {
         </div>
 
         <div className={styles.errorMensajeContainer}>
-          {mensaje && errorCredenciales && (<p>{mensaje}</p>)}
+          {mensaje && errorCredenciales && (<p className={styles.errorMensaje}>{mensaje}</p>)}
         </div>
       </form>
 
-      {mensaje && !errorCredenciales && (<p>{mensaje}</p>)}
+      {mensaje && !errorCredenciales && (<p className={styles.errorMensaje}>{mensaje}</p>)}
 
       <h5>¿No tenés cuenta? <Link to="/register">Registrate aquí.</Link></h5>
     </div>

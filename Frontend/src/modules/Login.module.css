@@ -1,19 +1,13 @@
-a
+a, a:visited
 {
     text-decoration: none;
+    color: #9e9eff;
 }
 
 label
 {
     font-size: 0.65rem;
     text-transform: uppercase;
-}
-
-p
-{
-    margin-top: 1rem;
-    color: #ff4d4f;
-    font-size: 0.65rem;
 }
 
 .loginContainer
@@ -66,4 +60,17 @@ p
 .errorMensajeContainer
 {
     text-align: center;
+}
+
+.errorMensaje
+{
+    margin-top: 1rem;
+    color: #ff4d4f;
+    font-size: 0.65rem;
+}
+
+.errorInput
+{
+    border: 1px solid #ff4d4f;
+    border-radius: 4px;
 }

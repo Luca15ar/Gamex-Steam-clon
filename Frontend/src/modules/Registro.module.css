@@ -1,6 +1,7 @@
-a
+a, a:visited
 {
     text-decoration: none;
+    color: #9e9eff;
 }
 
 label
